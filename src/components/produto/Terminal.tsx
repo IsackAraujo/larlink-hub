@@ -43,7 +43,7 @@ export function Terminal({ rows = 9, className = "term gut mono", style }: { row
 
   return (
     <div className={className} style={style} aria-hidden="true">
-      <div className="lines gut">
+      <div className={className.includes("miniterm") ? "lines" : "lines gut"}>
         {lines.map((l) => (
           <div key={l.id}>
             {l.time} <b>{l.tag}</b> {l.text} {l.ok && <i>{l.ok}</i>}

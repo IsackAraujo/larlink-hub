@@ -1,48 +1,65 @@
 "use client";
 
-import Link from "next/link";
-import { useLang } from "./LangProvider";
-import { Terminal } from "./Terminal";
 import type { ReactNode } from "react";
+import { useLang } from "./LangProvider";
+import { RetroButton } from "./RetroButton";
 
-export function Landing({ mirrors }: { mirrors: Record<"monolith" | "corridor" | "chrome" | "facade", ReactNode> }) {
+type Mirrors = Record<"monolith" | "corridor" | "chrome" | "facade", ReactNode>;
+
+export function Landing({ mirrors }: { mirrors: Mirrors }) {
   const { t } = useLang();
+  const cta = (
+    <div className="ctaRow">
+      <RetroButton href="/buscar">{t("cta")}</RetroButton>
+    </div>
+  );
+
   return (
-    <main>
-      <Terminal />
-
-      <section className="pair p1 gut">
-        <p className="say">
-          {t("s1")} <em>{t("s1b")}</em>
-        </p>
-        {mirrors.monolith}
-      </section>
-
-      <section className="pair p2 gut">
-        <p className="say">
-          {t("s2")} <em>{t("s2b")}</em>
-        </p>
-        {mirrors.corridor}
-      </section>
-
-      <section className="pair p3">
-        <p className="say">{t("s3")}</p>
-        {mirrors.chrome}
-      </section>
-
-      <section className="pair p4 gut">
-        {mirrors.facade}
-        <div>
-          <p className="say">{t("s4")}</p>
-          <p className="note">{t("s4n")}</p>
+    <main className="land">
+      <section className="hero2">
+        <div className="heroImg">{mirrors.monolith}</div>
+        <div className="heroText gut">
+          <h1 className="display">{t("hero")}</h1>
+          <p className="lead">{t("heroSub")}</p>
+          {cta}
         </div>
       </section>
 
-      <div className="cta gut">
-        <Link className="btn" href="/buscar">
-          {t("cta")}
-        </Link>
-      </div>
+      <section className="block gut">
+        <p className="line">{t("l1")}</p>
+        <p className="line">{t("l2")}</p>
+        <p className="line">{t("l3")}</p>
+        {cta}
+      </section>
+
+      <section className="split gut">
+        {mirrors.corridor}
+        <div>
+          {["r1", "r2", "r3", "r4", "r5", "r6", "r7"].map((k) => (
+            <p key={k} className="rep">
+              {t(k)}
+            </p>
+          ))}
+          <p className="rep end">{t("rEnd")}</p>
+          {cta}
+        </div>
+      </section>
+
+      <section className="over">
+        {mirrors.chrome}
+        <p className="overText gut">{t("chromeT")}</p>
+      </section>
+      <div className="gut">{cta}</div>
+
+      <section className="close gut">
+        {mirrors.facade}
+        <div>
+          <h2 className="display small">{t("closeT")}</h2>
+          <p className="note">{t("s4n")}</p>
+          {cta}
+          <p className="fine mono">{t("closeN")}</p>
+        </div>
+      </section>
 
       <footer className="foot gut">
         <span>Larlink · São Lourenço do Oeste, SC</span>
