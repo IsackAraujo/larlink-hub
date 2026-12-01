@@ -1,7 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth/", "/manifest.webmanifest"];
+const PUBLIC_PATHS = ["/login", "/auth/", "/manifest.webmanifest", "/buscar", "/gerando/", "/s/"];
+/** A raiz é a landing do produto para quem não está logado. */
+const PUBLIC_EXACT = ["/"];
 
 /**
  * Renova a sessão do Supabase a cada requisição e manda quem não está logado para /login.
@@ -30,7 +32,7 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = PUBLIC_PATHS.some((p) => path.startsWith(p));
+  const isPublic = PUBLIC_EXACT.includes(path) || PUBLIC_PATHS.some((p) => path.startsWith(p));
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
