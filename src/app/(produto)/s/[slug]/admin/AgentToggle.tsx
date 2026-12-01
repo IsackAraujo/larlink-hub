@@ -1,10 +1,12 @@
 "use client";
 
 import { toggleAgentInterest } from "../../../actions";
+import { useLang } from "@/components/produto/LangProvider";
 import { useTransition } from "react";
 
 export function AgentToggle({ slug, id, on }: { slug: string; id: string; on: boolean }) {
   const [pending, start] = useTransition();
+  const { t } = useLang();
   return (
     <button
       type="button"
@@ -13,7 +15,7 @@ export function AgentToggle({ slug, id, on }: { slug: string; id: string; on: bo
       disabled={pending}
       onClick={() => start(() => toggleAgentInterest(slug, id))}
     >
-      {on ? "Pedido enviado" : "Ativar 7 dias grátis"}
+      {on ? t("requested") : t("activate")}
     </button>
   );
 }

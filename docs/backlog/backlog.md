@@ -168,3 +168,17 @@ Cada item: ID, história, critérios de aceite. Atualize o status no mesmo PR qu
 | B-02 | Gestão acessa a área do Luiz com faixa "Voltar ao Hub" | 👀 |
 | B-03 | App instalável (manifest + ícones) | 👀 |
 | B-04 | Catálogo de 18 agentes em `src/lib/agentes/catalogo.ts` (nenhum ligado ainda) | 📋 |
+
+## Produto novo (01/12/2026)
+
+| ID | Item | Status |
+|---|---|---|
+| P-01 | Landing pública em `/` (visitante) com terminal, espelhos e PT/EN/ES | ✅ |
+| P-02 | Busca → geração → site `/s/<slug>` com atendimento que grava lead | ✅ |
+| P-03 | Painel da imobiliária `/s/<slug>/admin` (e-mail; Google pendente de credencial) | 🔨 |
+| P-04 | `/sites` no Hub: sites, leads e pedidos de agente com e-mail do dono | ✅ |
+| P-05 | Limites contra abuso (cota por IP, tetos no banco, campo anti-robô) | ✅ |
+| P-06 | Prévia de link (Open Graph) da landing e de cada site | ✅ |
+| P-07 | Atendimento com IA de verdade (precisa de `ANTHROPIC_API_KEY`) | 📋 |
+| P-08 | Imóveis reais no site (portal/CRM da imobiliária) | 📋 |
+| P-09 | Domínio próprio e subdomínio por imobiliária | 📋 |

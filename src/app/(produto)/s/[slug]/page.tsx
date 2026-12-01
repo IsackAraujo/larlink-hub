@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteChat } from "./SiteChat";
+import { T } from "@/components/produto/LangProvider";
 
 async function load(slug: string) {
   const supabase = await createClient();
@@ -12,7 +13,10 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/s/[slug]">): Promise<Metadata> {
   const { site } = await load((await params).slug);
-  return { title: { absolute: site ? site.nome : "Larlink" } };
+  return {
+    title: { absolute: site ? site.nome : "Larlink" },
+    description: site ? `${site.nome}: atendimento em segundos, a qualquer hora.` : undefined,
+  };
 }
 
 export default async function SitePage({ params }: PageProps<"/s/[slug]">) {
@@ -32,7 +36,7 @@ export default async function SitePage({ params }: PageProps<"/s/[slug]">) {
           larlink-hub.vercel.app/s/<b>{site.slug}</b>
         </span>
         <Link href={`/s/${site.slug}/admin`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
-          Painel da imobiliária
+          <T k="adminLink" />
         </Link>
       </div>
       <main className="site">
@@ -41,16 +45,16 @@ export default async function SitePage({ params }: PageProps<"/s/[slug]">) {
           {lugar && <span>{lugar}</span>}
         </div>
         <section className="hero gut">
-          <h1>Encontre seu próximo imóvel com a {marca}.</h1>
+          <h1>
+            <T k="siteH1" vars={{ marca }} />
+          </h1>
           <p className="sub">
-            Atendimento em segundos, a qualquer hora. Conte o que você procura no chat e um corretor te chama no WhatsApp com
-            as opções.
+            <T k="siteSub" />
           </p>
         </section>
         <section className="stock gut">
           <p>
-            Os imóveis da {site.nome} aparecem aqui assim que conectarmos o portal ou o CRM de vocês. Enquanto isso, o
-            atendimento já recebe e organiza todos os contatos.
+            <T k="siteStock" vars={{ nome: site.nome }} />
           </p>
         </section>
       </main>
