@@ -3,7 +3,12 @@ import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Larlink Hub", template: "%s · Larlink Hub" },
   description: "Plataforma interna de desempenho da Larlink",
   appleWebApp: { capable: true, title: "Larlink", statusBarStyle: "black-translucent" },

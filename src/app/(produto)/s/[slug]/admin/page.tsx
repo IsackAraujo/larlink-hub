@@ -5,18 +5,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminLogin } from "./AdminLogin";
 import { AgentToggle } from "./AgentToggle";
+import { T } from "@/components/produto/LangProvider";
 
 export const metadata: Metadata = { title: { absolute: "Painel · Larlink" } };
 
-const AGENTES = [
-  ["atendimento", "Atendimento 24h", "Responde todo lead do site, do Instagram e do WhatsApp em segundos, com o seu estoque.", "Incluso"],
-  ["qualificacao", "Qualificação e agenda", "Descobre o que o cliente quer, quanto pode pagar e marca a visita na agenda do corretor.", "R$ 290/mês"],
-  ["follow-up", "Follow-up", "Retoma sozinho os leads que pararam de responder, no momento certo e no tom da casa.", "R$ 190/mês"],
-  ["reativacao", "Reativação da base", "Conversa com os leads antigos do seu CRM e traz de volta quem voltou a procurar.", "R$ 390/mês"],
-  ["anuncios", "Anúncios", "Cria e testa criativos dos seus imóveis no Meta, pausa o que não converte e escala o que vende.", "R$ 490/mês"],
-  ["captacao", "Captação de imóveis", "Encontra proprietários anunciando sozinhos na sua região e oferece a sua imobiliária.", "R$ 390/mês"],
-  ["relatorio", "Relatório do dono", "Toda segunda, os números da semana e o que fazer, no seu WhatsApp.", "R$ 90/mês"],
-] as const;
+const AGENTES: [string, number | null][] = [
+  ["atendimento", null],
+  ["qualificacao", 290],
+  ["follow-up", 190],
+  ["reativacao", 390],
+  ["anuncios", 490],
+  ["captacao", 390],
+  ["relatorio", 90],
+];
 
 const fmt = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
@@ -38,8 +39,12 @@ export default async function SiteAdminPage({ params }: PageProps<"/s/[slug]/adm
     return (
       <main className="auth gut">
         <div className="box">
-          <h1>Este painel já tem dono.</h1>
-          <p className="rm">Você entrou como {user.email}. Se a {base.nome} é sua, fale com a Larlink.</p>
+          <h1>
+            <T k="ownedT" />
+          </h1>
+          <p className="rm">
+            <T k="ownedB" vars={{ email: user.email ?? "", nome: base.nome }} />
+          </p>
         </div>
       </main>
     );
@@ -62,11 +67,15 @@ export default async function SiteAdminPage({ params }: PageProps<"/s/[slug]/adm
   return (
     <main className="adm gut">
       <section className="sec">
-        <span className="live">Site e atendimento no ar · /s/{slug}</span>
-        <h1 className="h">{base.nome} está no ar e atendendo.</h1>
+        <span className="live">
+          <T k="onAir" vars={{ slug }} />
+        </span>
+        <h1 className="h">
+          <T k="admTitle" vars={{ nome: base.nome }} />
+        </h1>
         <div>
           <Link href={`/s/${slug}`} className="rm" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
-            Abrir o site
+            <T k="openSite" />
           </Link>
         </div>
       </section>
@@ -74,35 +83,55 @@ export default async function SiteAdminPage({ params }: PageProps<"/s/[slug]/adm
       <div className="nums">
         <div>
           <span className="n">{visitas.toLocaleString("pt-BR")}</span>
-          <span className="l">Visitas no site</span>
+          <span className="l">
+            <T k="visits" />
+          </span>
         </div>
         <div>
           <span className="n">{total}</span>
-          <span className="l">Leads pelo atendimento</span>
+          <span className="l">
+            <T k="leadsN" />
+          </span>
         </div>
         <div>
           <span className="n">{conversao}</span>
-          <span className="l">Visitas que viraram lead</span>
+          <span className="l">
+            <T k="conv" />
+          </span>
         </div>
         <div>
           <span className="n">24h</span>
-          <span className="l">Atendimento ligado</span>
+          <span className="l">
+            <T k="on24" />
+          </span>
         </div>
       </div>
 
       <section className="sec">
-        <h2>Leads</h2>
+        <h2>
+          <T k="leadsH" />
+        </h2>
         {total === 0 ? (
-          <p className="rm">Nenhum lead ainda. Abra o seu site e converse com o atendimento para ver o primeiro chegar aqui.</p>
+          <p className="rm">
+            <T k="noLeads" />
+          </p>
         ) : (
           <div className="scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Quando</th>
-                  <th>Nome</th>
-                  <th>Contato</th>
-                  <th>Procura</th>
+                  <th>
+                    <T k="thWhen" />
+                  </th>
+                  <th>
+                    <T k="thName" />
+                  </th>
+                  <th>
+                    <T k="thContact" />
+                  </th>
+                  <th>
+                    <T k="thWants" />
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -121,19 +150,31 @@ export default async function SiteAdminPage({ params }: PageProps<"/s/[slug]/adm
       </section>
 
       <section className="sec">
-        <h2>Agentes</h2>
-        <p className="rm" style={{ margin: 0 }}>Cada agente começa com 7 dias grátis. Ative e a Larlink liga no seu site.</p>
+        <h2>
+          <T k="agentsH" />
+        </h2>
+        <p className="rm" style={{ margin: 0 }}>
+          <T k="agentsNote" />
+        </p>
         <div className="agents">
-          {AGENTES.map(([id, nome, desc, preco]) => (
+          {AGENTES.map(([id, preco]) => (
             <div className="ag" key={id}>
               <div>
-                <div className="an">{nome}</div>
-                <div className="ad">{desc}</div>
+                <div className="an">
+                  <T k={`a_${id}`} />
+                </div>
+                <div className="ad">
+                  <T k={`d_${id}`} />
+                </div>
               </div>
               <div className="act">
-                <span className="rm">{preco}</span>
+                <span className="rm">
+                  {preco === null ? <T k="included" /> : <>R$ {preco}<T k="perMonth" /></>}
+                </span>
                 {id === "atendimento" ? (
-                  <span className="sbtn on" style={{ display: "inline-flex", alignItems: "center" }}>Ativo</span>
+                  <span className="sbtn on" style={{ display: "inline-flex", alignItems: "center" }}>
+                    <T k="active" />
+                  </span>
                 ) : (
                   <AgentToggle slug={slug} id={id} on={interesse.includes(id)} />
                 )}

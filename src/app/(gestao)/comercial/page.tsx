@@ -56,6 +56,8 @@ export default async function ComercialPage() {
   for (const l of leads ?? []) porEtapa.set(l.etapa, (porEtapa.get(l.etapa) ?? 0) + 1);
   const quentes = (leads ?? []).filter((l) => l.etapa === "com_isack" || l.etapa === "reuniao_marcada");
   const nome = sdr?.nome ?? "Luiz";
+  const { data: pedidosSites } = await supabase.from("sites").select("id").neq("agentes_interesse", "{}");
+  const pedidos = pedidosSites?.length ?? 0;
 
   return (
     <Page>
@@ -114,6 +116,17 @@ export default async function ComercialPage() {
           </div>
         )}
       </Section>
+
+      {pedidos > 0 && (
+        <Link href="/sites">
+          <GlassCard interactive className="flex items-center justify-between gap-3">
+            <span className="font-semibold text-text">
+              {pedidos} {pedidos === 1 ? "imobiliária pediu" : "imobiliárias pediram"} agente pelo produto novo
+            </span>
+            <ArrowRight size={16} strokeWidth={1.75} />
+          </GlassCard>
+        </Link>
+      )}
 
       <AgentSection pilar="comercial" />
     </Page>
