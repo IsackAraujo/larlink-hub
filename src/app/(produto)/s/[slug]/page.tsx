@@ -30,7 +30,7 @@ export default async function SitePage({ params }: PageProps<"/s/[slug]">) {
 
   return (
     <>
-      <div style={{ height: 72 }} />
+      <div style={{ height: "var(--head)" }} />
       <div className="urlbar gut">
         <span className="u mono">
           larlink-hub.vercel.app/s/<b>{site.slug}</b>

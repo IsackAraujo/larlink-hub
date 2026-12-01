@@ -48,11 +48,11 @@ export const MIRRORS: Record<"monolith" | "corridor" | "chrome" | "facade", () =
   chrome() {
     return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <filter id="liq" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0016 .0045" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .2 1 .15 .9 .1 0"/></feComponentTransfer><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="liq" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0016 .0045" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 1 0 1 0 0"/></feComponentTransfer></filter>
         <linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0b0d"/><stop offset=".48" stop-color="#3c424b"/><stop offset=".52" stop-color="#f2f4f7"/><stop offset=".6" stop-color="#5d646e"/><stop offset="1" stop-color="#08090b"/></linearGradient>
       </defs>
       <rect width="1600" height="900" fill="url(#ch)"/>
-      <rect width="1600" height="900" fill="#ffffff" filter="url(#liq)" opacity=".55" style="mix-blend-mode:overlay"/>
+      <rect width="1600" height="900" fill="#ffffff" filter="url(#liq)" opacity=".7"/>
       <rect width="1600" height="900" fill="#000" filter="url(#liq)" opacity=".35" transform="translate(40 18)"/>
     </svg>`;
   },
