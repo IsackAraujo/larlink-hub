@@ -1,0 +1,93 @@
+{
+  "name": "Larlink - Meta Ads para o portal (diário)",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [ { "field": "cronExpression", "expression": "30 6 * * *" } ] } },
+      "id": "a1",
+      "name": "Todo dia 6h30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "c1", "name": "ad_account_id", "value": "COLE_AQUI_SO_OS_NUMEROS", "type": "string" },
+            { "id": "c2", "name": "api_version", "value": "v26.0", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/{{ $json.api_version }}/act_{{ $json.ad_account_id }}/insights",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "level", "value": "ad" },
+            { "name": "time_increment", "value": "1" },
+            { "name": "date_preset", "value": "last_7d" },
+            { "name": "limit", "value": "500" },
+            { "name": "fields", "value": "campaign_name,ad_id,ad_name,spend,impressions,clicks,actions" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Meta insights (últimos 7 dias)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "credentials": { "httpHeaderAuth": { "id": "", "name": "Meta Ads token" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Uma linha por anúncio e dia, no formato da tabela public.anuncios.\nconst rows = [];\nfor (const item of $input.all()) {\n  for (const r of item.json.data || []) {\n    const conv = (r.actions || []).find(a => a.action_type === 'onsite_conversion.messaging_conversation_started_7d');\n    rows.push({\n      dia: r.date_start,\n      canal: 'meta',\n      chave: String(r.ad_id),\n      campanha: r.campaign_name || 'Sem campanha',\n      anuncio: r.ad_name || null,\n      gasto: Number(r.spend || 0),\n      impressoes: Number(r.impressions || 0),\n      cliques: Number(r.clicks || 0),\n      conversas: Number(conv ? conv.value : 0),\n      fonte: 'meta_api',\n      atualizado_em: new Date().toISOString()\n    });\n  }\n}\nreturn [{ json: { rows } }];"
+      },
+      "id": "a4",
+      "name": "Uma linha por anúncio e dia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://kciosbjjoznhrrcgtiam.supabase.co/rest/v1/anuncios?on_conflict=dia,canal,chave",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [ { "name": "Prefer", "value": "resolution=merge-duplicates,return=minimal" } ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rows) }}",
+        "options": {}
+      },
+      "id": "a5",
+      "name": "Gravar no Supabase (anuncios)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 0],
+      "credentials": { "supabaseApi": { "id": "", "name": "Supabase larlink-hub" } }
+    }
+  ],
+  "connections": {
+    "Todo dia 6h30": { "main": [ [ { "node": "Config", "type": "main", "index": 0 } ] ] },
+    "Config": { "main": [ [ { "node": "Meta insights (últimos 7 dias)", "type": "main", "index": 0 } ] ] },
+    "Meta insights (últimos 7 dias)": { "main": [ [ { "node": "Uma linha por anúncio e dia", "type": "main", "index": 0 } ] ] },
+    "Uma linha por anúncio e dia": { "main": [ [ { "node": "Gravar no Supabase (anuncios)", "type": "main", "index": 0 } ] ] }
+  },
+  "settings": { "timezone": "America/Sao_Paulo", "executionOrder": "v1" },
+  "active": false
+}
