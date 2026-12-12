@@ -1,8 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth/", "/manifest.webmanifest", "/buscar", "/gerando/", "/s/", "/opengraph-image"];
-/** A raiz é a landing do produto para quem não está logado. */
+const PUBLIC_PATHS = ["/login", "/auth/", "/manifest.webmanifest", "/gerando/", "/s/", "/opengraph-image"];
+/** A raiz é o portal de funis, protegido por token (src/lib/portal/token.ts). */
 const PUBLIC_EXACT = ["/"];
 
 /**

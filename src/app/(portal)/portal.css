@@ -1,0 +1,55 @@
+/* Portal de funis: tela cheia, tema claro (padrão) e escuro, só neste trecho. */
+.portal {
+  --canvas: #f7f8fa;
+  --dot: rgba(29, 44, 66, 0.1);
+  --stage: rgba(43, 62, 90, 0.16);
+  --stage-edge: rgba(43, 62, 90, 0.28);
+  --stage-hi: rgba(240, 165, 39, 0.22);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  font-family: var(--font-sans);
+}
+.portal[data-tema="escuro"] {
+  --canvas: #0f1622;
+  --dot: rgba(255, 255, 255, 0.07);
+  --stage: rgba(140, 170, 214, 0.14);
+  --stage-edge: rgba(170, 196, 232, 0.3);
+  --stage-hi: rgba(240, 165, 39, 0.24);
+  --text: #eef2f8;
+  --text-2: rgba(238, 242, 248, 0.66);
+  --text-3: rgba(238, 242, 248, 0.42);
+  --line: rgba(255, 255, 255, 0.1);
+  --glass: rgba(24, 34, 50, 0.55);
+  --glass-strong: rgba(30, 42, 62, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --ceramic: #1b2638;
+  --ink: #dfe7f3;
+  --mist-1: rgba(255, 255, 255, 0.06);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+.portal-stage {
+  background: var(--stage);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: clip-path 420ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+.portal-stage:hover,
+.portal-stage[data-ativo="true"] {
+  background: var(--stage-hi);
+}
+.portal-zoom {
+  transition: transform 240ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-stage,
+  .portal-zoom {
+    transition: none;
+  }
+}
